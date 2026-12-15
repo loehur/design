@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stempel MADINAH LAUNDRY</title>
+<style>
+  /* Stempel MADINAH LAUNDRY - bulat, diameter 44 mm, tinta merah.
+     Dicetak dengan ukuran asli (100%): @page 50 x 50 mm, stempel di tengah. */
+
+  @page { size: 50mm 50mm; margin: 0; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #efefef;
+    padding: 16px;
+  }
+
+  .stempel {
+    width: 44mm;
+    height: 44mm;
+    display: block;
+    background: transparent;
+  }
+
+  .tinta { fill: #c62828; stroke: #c62828; }
+
+  /* garis teks melengkung mengikuti lingkaran */
+  text {
+    font-family: Arial, Helvetica, sans-serif;
+    fill: #c62828;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; min-height: 0; display: block; }
+    .stempel { margin: 3mm auto 0; }
+  }
+</style>
+</head>
+<body>
+  <svg class="stempel" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stempel Madinah Laundry">
+    <defs>
+      <!-- tepi tinta sedikit tidak rata, seperti hasil cap sungguhan -->
+      <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+
+      <!-- jalur teks: atas (kiri -> kanan lewat atas) -->
+      <path id="busur-atas" d="M 34,100 A 66,66 0 0 1 166,100" fill="none"/>
+      <!-- jalur teks: bawah (kanan -> kiri lewat bawah, huruf tetap tegak) -->
+      <path id="busur-bawah" d="M 28,100 A 72,72 0 0 0 172,100" fill="none"/>
+    </defs>
+
+    <g filter="url(#tinta)" opacity="0.95">
+      <!-- cincin ganda -->
+      <circle cx="100" cy="100" r="96" fill="none" stroke="#c62828" stroke-width="2.6"/>
+      <circle cx="100" cy="100" r="89" fill="none" stroke="#c62828" stroke-width="1"/>
+
+      <!-- tulisan melengkung atas -->
+      <text font-size="19" font-weight="700" letter-spacing="1.6">
+        <textPath href="#busur-atas" startOffset="50%" text-anchor="middle">MADINAH LAUNDRY</textPath>
+      </text>
+
+      <!-- tulisan melengkung bawah -->
+      <text font-size="9.5" font-weight="700" letter-spacing="1.8">
+        <textPath href="#busur-bawah" startOffset="50%" text-anchor="middle">PEKANBARU &#8226; INDONESIA</textPath>
+      </text>
+
+      <!-- bintang pemisah kiri & kanan -->
+      <g fill="#c62828">
+        <path d="M 16,100 l 2.2,4.6 5,0.7 -3.6,3.5 0.9,5 -4.5,-2.4 -4.5,2.4 0.9,-5 -3.6,-3.5 5,-0.7 z"/>
+        <path d="M 184,100 l 2.2,4.6 5,0.7 -3.6,3.5 0.9,5 -4.5,-2.4 -4.5,2.4 0.9,-5 -3.6,-3.5 5,-0.7 z"/>
+      </g>
+
+      <!-- tetesan air (ikon laundry) -->
+      <path d="M 100,72
+               C 100,72 81,99 81,113
+               a 19,19 0 0 0 38,0
+               C 119,99 100,72 100,72 Z"
+            fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+      <!-- kilau kecil di dalam tetesan -->
+      <path d="M 92,112 a 8,8 0 0 1 6,-8" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- percikan kecil kiri-kanan -->
+      <path d="M 66,108 l 1.6,4 4,1.6 -4,1.6 -1.6,4 -1.6,-4 -4,-1.6 4,-1.6 z"/>
+      <path d="M 134,108 l 1.6,4 4,1.6 -4,1.6 -1.6,4 -1.6,-4 -4,-1.6 4,-1.6 z"/>
+    </g>
+  </svg>
+</body>
+</html>
