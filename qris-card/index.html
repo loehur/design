@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MADINAH LAUNDRY QRIS</title>
 <style>
-  /* Kartu QRIS - ukuran card (portrait 54 x 85.6 mm), siap dicetak.
-     Bagian tengah (#area-qris) sengaja kosong: isi dengan gambar QRIS
-     Madinah Laundry, mis. <img src="qris.png" alt="QRIS Madinah Laundry"> */
+  /* Kartu QRIS Madinah Laundry - ukuran card (portrait 54 x 85.6 mm), siap dicetak.
+     Tema: merah-putih khas QRIS. QR diambil dari qris.png (string QRIS statis mdl). */
 
   @page { size: 54mm 85.6mm; margin: 0; }
 
   :root {
     --lebar-kartu: 54mm;
     --tinggi-kartu: 85.6mm;
-    --hitam: #111;
-    --garis: #111;
+    --merah: #e31e24;
+    --merah-tua: #b3141a;
+    --merah-muda: #fdeaea;
+    --tinta: #1c1c1c;
   }
 
   * { box-sizing: border-box; }
@@ -23,9 +24,9 @@
   html, body { margin: 0; padding: 0; }
 
   body {
-    background: #e9e9e9;
+    background: #ececec;
     font-family: Arial, Helvetica, sans-serif;
-    color: var(--hitam);
+    color: var(--tinta);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -34,55 +35,142 @@
   }
 
   .card {
+    position: relative;
     width: var(--lebar-kartu);
     height: var(--tinggi-kartu);
     background: #fff;
-    border: 0.4mm solid var(--garis);
     border-radius: 2.5mm;
-    padding: 4mm 4mm 4mm 4mm;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 18px rgba(0,0,0,.22);
+  }
+
+  /* ---------- pita atas: tulisan QRIS dipindah ke sini ---------- */
+  .pita-atas {
+    position: relative;
+    background: linear-gradient(135deg, var(--merah) 0%, var(--merah-tua) 100%);
+    padding: 3.2mm 3mm 2.6mm;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  /* hiasan lengkung halus di sudut pita */
+  .pita-atas::before,
+  .pita-atas::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.14);
+  }
+  .pita-atas::before { width: 14mm; height: 14mm; top: -7mm; left: -4mm; }
+  .pita-atas::after  { width: 10mm; height: 10mm; bottom: -6mm; right: -3mm; }
+
+  .qris {
+    position: relative;
+    margin: 0;
+    font-size: 17pt;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: .6mm;
+    line-height: 1;
+    text-shadow: 0 0.3mm 0.6mm rgba(0,0,0,.25);
+  }
+
+  .qris-kecil {
+    position: relative;
+    margin: 1.2mm 0 0;
+    font-size: 4.6pt;
+    letter-spacing: .35mm;
+    text-transform: uppercase;
+    opacity: .92;
+  }
+
+  /* garis warna khas QRIS di bawah pita */
+  .strip {
+    display: flex;
+    height: 0.9mm;
+  }
+  .strip span { flex: 1; }
+  .strip span:nth-child(1) { background: #ffffff; }
+  .strip span:nth-child(2) { background: #f7b500; }
+  .strip span:nth-child(3) { background: var(--merah); }
+  .strip span:nth-child(4) { background: #0b6e4f; }
+
+  /* ---------- badan: nama toko + QR ---------- */
+  .badan {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    padding: 2.6mm 3mm 1.5mm;
   }
 
   .judul {
-    width: 100%;
     margin: 0;
-    padding: 1.5mm 0 2mm 0;
-    border-bottom: 0.3mm solid var(--garis);
-    text-align: center;
-    font-size: 8.5pt;
-    font-weight: bold;
-    letter-spacing: 0.15mm;
-    line-height: 1.2;
+    font-size: 9.2pt;
+    font-weight: 800;
+    letter-spacing: .28mm;
     text-transform: uppercase;
+    text-align: center;
+    color: var(--merah-tua);
+    line-height: 1.1;
     white-space: nowrap;
   }
 
-  /* Bagian tengah: kosong, untuk QRIS Madinah Laundry. */
-  .area-qris {
-    flex: 1;
-    width: 100%;
+  .garis {
     display: flex;
-    justify-content: center;
     align-items: center;
+    gap: 1mm;
+    margin: 1.6mm 0 2.2mm;
+  }
+  .garis i {
+    display: block;
+    width: 1.2mm; height: 1.2mm;
+    background: var(--merah);
+    transform: rotate(45deg);
+  }
+  .garis span {
+    display: block;
+    width: 9mm;
+    height: 0;
+    border-top: 0.3mm solid var(--merah);
   }
 
-  .area-qris img {
-    width: 40mm;
-    height: 40mm;
+  .bingkai-qr {
+    background: #fff;
+    border: 0.45mm solid var(--merah-muda);
+    border-radius: 2mm;
+    padding: 1.6mm;
+  }
+
+  .bingkai-qr img {
+    display: block;
+    width: 36mm;
+    height: 36mm;
     object-fit: contain;
   }
 
-  .catatan {
-    margin: 0;
-    padding-top: 1.5mm;
-    font-size: 6pt;
-    letter-spacing: 0.1mm;
-    text-transform: uppercase;
+  /* ---------- pita bawah ---------- */
+  .pita-bawah {
+    background: linear-gradient(135deg, var(--merah-tua) 0%, var(--merah) 100%);
+    color: #fff;
     text-align: center;
-    color: #333;
+    padding: 2.1mm 2mm 2.3mm;
+    font-size: 5.6pt;
+    font-weight: 700;
+    letter-spacing: .32mm;
+    text-transform: uppercase;
+  }
+
+  .pita-bawah small {
+    display: block;
+    margin-top: 0.6mm;
+    font-size: 4.3pt;
+    font-weight: 400;
+    letter-spacing: .2mm;
+    opacity: .9;
   }
 
   @media print {
@@ -93,14 +181,26 @@
 </head>
 <body>
   <div class="card">
-    <h1 class="judul">MADINAH LAUNDRY QRIS</h1>
+    <header class="pita-atas">
+      <p class="qris">QRIS</p>
+      <p class="qris-kecil">Quick Response Code Indonesian Standard</p>
+    </header>
+    <div class="strip"><span></span><span></span><span></span><span></span></div>
 
-    <!-- QRIS Madinah Laundry (string QRIS statis dari mdl: QrisService::STATIC_QRIS) -->
-    <div class="area-qris" id="area-qris">
-      <img src="qris.png" alt="QRIS Madinah Laundry">
-    </div>
+    <main class="badan">
+      <h1 class="judul">MADINAH LAUNDRY</h1>
+      <div class="garis"><span></span><i></i><span></span></div>
 
-    <p class="catatan">Scan untuk membayar</p>
+      <!-- QRIS Madinah Laundry (string QRIS statis dari mdl: QrisService::STATIC_QRIS) -->
+      <div class="bingkai-qr" id="area-qris">
+        <img src="qris.png" alt="QRIS Madinah Laundry">
+      </div>
+    </main>
+
+    <footer class="pita-bawah">
+      Scan untuk membayar
+      <small>Pekanbaru &middot; Indonesia</small>
+    </footer>
   </div>
 </body>
 </html>
