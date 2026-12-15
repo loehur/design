@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADINAH LAUNDRY — Spanduk Surabaya — Gaya A Premium Emas</title>
+<style>
+  /* Spanduk MADINAH LAUNDRY - ukuran 3400 x 500 mm (rasio 50:340, landscape).
+     viewBox SVG 3400 x 500 -> 1 satuan = 1 mm, jadi ukuran huruf/garis langsung mm. */
+
+  @page { size: 3400mm 500mm; margin: 0; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: #232326;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  .spanduk {
+    display: block;
+    width: min(3400mm, calc(100vw - 48px));
+    height: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,.45);
+    font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; display: block; }
+    .spanduk { width: 3400mm; height: 500mm; box-shadow: none; }
+  }
+
+  .tebal { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<svg class="spanduk" viewBox="0 0 3400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spanduk Madinah Laundry Surabaya">
+  <defs>
+    <linearGradient id="merah" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9151c"/>
+      <stop offset="0.45" stop-color="#e31e24"/>
+      <stop offset="1" stop-color="#b3141a"/>
+    </linearGradient>
+    <linearGradient id="pita" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a0d13"/>
+      <stop offset="1" stop-color="#6d080d"/>
+    </linearGradient>
+    <clipPath id="potong">
+      <rect x="0" y="0" width="3400" height="500"/>
+    </clipPath>
+    <filter id="bayang" x="-10%" y="-25%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000000" flood-opacity="0.30"/>
+    </filter>
+    <linearGradient id="kilap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#potong)">
+    <!-- latar merah -->
+    <rect x="0" y="0" width="3400" height="500" fill="url(#merah)"/>
+
+    <!-- kilap diagonal + aksen emas -->
+    <path d="M 1760,0 L 2160,0 L 1660,500 L 1260,500 Z" fill="#ffffff" opacity="0.045"/>
+    <path d="M 3000,0 L 3120,0 L 2620,500 L 2500,500 Z" fill="#ffffff" opacity="0.035"/>
+    <rect x="0" y="0" width="3400" height="9" fill="#ffd23f"/>
+    <rect x="0" y="0" width="3400" height="430" fill="url(#kilap)" opacity="0.5"/>
+
+    <!-- gelembung air (motif laundry) -->
+    <g fill="#ffffff" opacity="0.07">
+      <circle cx="1500" cy="30" r="150"/>
+      <circle cx="1640" cy="-30" r="80"/>
+      <circle cx="2380" cy="470" r="170"/>
+      <circle cx="2250" cy="510" r="70"/>
+      <circle cx="3340" cy="55" r="130"/>
+      <circle cx="3190" cy="10" r="55"/>
+      <circle cx="110" cy="480" r="120"/>
+    </g>
+
+    <!-- logo bulat putih: baju di gantungan (ikon laundry) -->
+    <g>
+      <circle cx="245" cy="212" r="165" fill="#ffffff" filter="url(#bayang)"/>
+      <circle cx="245" cy="212" r="150" fill="none" stroke="#ffd23f" stroke-width="7"/>
+      <g transform="translate(245 212) scale(2.65)" fill="none" stroke="#b3141a" stroke-linecap="round" stroke-linejoin="round">
+        <!-- kait hanger -->
+        <path d="M 0,-24 L 0,-36 A 8,8 0 1 1 4,-29.1" stroke-width="4.4"/>
+        <!-- kaos: siluet penuh dengan kerah terbuka -->
+        <path d="M -10,-24 L -20,-17 L -44,-2 L -36,8 L -25,0 L -25,34 Q 0,39 25,34 L 25,0 L 36,8 L 44,-2 L 20,-17 L 10,-24 Q 0,-10 -10,-24 Z" fill="#b3141a" stroke-width="3.2"/>
+        <!-- belahan depan baju -->
+        <path d="M 0,-10 L 0,26" stroke="#ffffff" stroke-width="2.8"/>
+        <!-- kilau bersih -->
+        <path d="M -12,8 L -10,13 L -5,15 L -10,17 L -12,22 L -14,17 L -19,15 L -14,13 Z" fill="#ffffff" stroke="none"/>
+        <!-- sparkle kuning di luar kaos -->
+        <path d="M 34,-38 L 36,-32.5 L 41.5,-30.5 L 36,-28.5 L 34,-23 L 32,-28.5 L 26.5,-30.5 L 32,-32.5 Z" fill="#ffd23f" stroke="none"/>
+      </g>
+    </g>
+
+    <!-- bayangan teks -->
+    <text x="519" y="265" font-size="288" font-weight="700" letter-spacing="14" opacity="0.35">
+      <tspan fill="#5c070b">MADINAH</tspan><tspan fill="#5c070b" dx="44">LAUNDRY</tspan>
+    </text>
+    <!-- nama toko: SATU BARIS, diperbesar -->
+    <text x="510" y="256" font-size="288" font-weight="700" letter-spacing="14" stroke-width="3.4" stroke-linejoin="round">
+      <tspan fill="#ffffff" stroke="#ffffff">MADINAH</tspan><tspan fill="#ffd23f" stroke="#ffd23f" dx="44">LAUNDRY</tspan>
+    </text>
+
+    <!-- layanan + alamat: satu baris di bawah nama -->
+    <g>
+      <rect x="510" y="289" width="390" height="88" rx="44" fill="#ffd23f" filter="url(#bayang)"/>
+      <text x="705" y="346" fill="#8a0d13" font-size="38" font-weight="700" letter-spacing="2.5" text-anchor="middle">ANTAR–JEMPUT</text>
+
+      <text x="957" y="351" fill="#ffffff" font-size="52" font-weight="700" letter-spacing="1">Cuci Setrika • Lipat</text>
+      <text x="1507" y="351" fill="#ffffff" font-size="52" font-weight="700" letter-spacing="1">Kiloan &amp; Satuan</text>
+      <text x="1963" y="351" fill="#ffd23f" font-size="48" font-weight="700" letter-spacing="1.5">Bersih • Wangi • Rapi</text>
+
+      <rect x="2530" y="289" width="704" height="88" rx="44" fill="#ffffff" filter="url(#bayang)"/>
+      <text x="2882" y="348" fill="#b3141a" font-size="46" font-weight="700" letter-spacing="1.5" text-anchor="middle">Layanan Kilat - 3 Jam Siap!</text>
+    </g>
+
+    <!-- pita bawah -->
+    <rect x="0" y="425" width="3400" height="75" fill="url(#pita)"/>
+    <rect x="0" y="425" width="3400" height="5" fill="#ffd23f"/>
+    <text x="1700" y="476" fill="#ffffff" font-size="36" font-weight="700" letter-spacing="5" text-anchor="middle">PROFESIONAL • TERPERCAYA  —  EKSPRES LAUNDRY</text>
+  </g>
+</svg>
+
+</body>
+</html>
