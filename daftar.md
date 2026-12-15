@@ -5,5 +5,5 @@
 | madinah laundry/qris-card | Kartu QRIS Madinah Laundry, 54x85.6mm, merah-putih, tombol unduh JPG 300 dpi |
 | madinah laundry/stempel | Stempel bulat MADINAH LAUNDRY 44mm, tinta hitam, garis tebal, ikon hanger, font Trebuchet MS |
 
-| madinah laundry/spanduk surabaya | Spanduk 340x50 cm (rasio 50:340, landscape), merah-kuning, logo hanger+handuk, nama satu baris besar, ANTAR–JEMPUT, Jl. Surabaya, Pekanbaru, EKSPRES LAUNDRY (tanpa jam buka) |
+| madinah laundry/spanduk surabaya | Spanduk 340x50 cm (rasio 50:340, landscape), merah-kuning, logo hanger+handuk, nama satu baris besar, ANTAR–JEMPUT, Layanan Kilat - 3 Jam Siap!, EKSPRES LAUNDRY (tanpa jam buka) |
 
