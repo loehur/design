@@ -63,16 +63,23 @@
         <textPath href="#busur-bawah" startOffset="50%" text-anchor="middle">PEKANBARU &#8226; INDONESIA</textPath>
       </text>
 
-      <!-- lambang gantungan baju (hanger) -->
-      <path d="M 120,103
-               C 113,110 96,118 85,125
-               C 80,128 79,134 86,136
-               L 154,136
-               C 161,134 160,128 155,125
-               C 144,118 127,110 120,103 Z"
-            fill="none" stroke="#111111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M 120,103 V 93 A 5.5,5.5 0 1 1 125.5,93"
+      <!-- lambang hanger dengan handuk tergantung (diperbesar 1.1x) -->
+      <g transform="translate(120 120) scale(1.1) translate(-120 -120)">
+      <!-- kait hanger -->
+      <path d="M 121,105 L 121,99 A 6.8,6.8 0 1 1 128,100.5"
+            fill="none" stroke="#111111" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- bahu hanger -->
+      <path d="M 78,121 Q 97,112 120,103 Q 143,112 162,121"
             fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- palang hanger tebal -->
+      <line x1="80" y1="124" x2="160" y2="124" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+      <!-- handuk tergantung (isian penuh) -->
+      <path d="M 91,126 L 91,143 Q 91,152 100,152 L 140,152 Q 149,152 149,143 L 149,126 Z"
+            fill="#111111" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+      <!-- bulatan putih di tengah handuk -->
+      <circle cx="120" cy="139" r="8.6" fill="#ffffff"/>
+      <circle cx="120" cy="139" r="4.6" fill="#111111"/>
+      </g>
     </g>
   </svg>
 </body>
