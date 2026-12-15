@@ -2,4 +2,4 @@
 
 | Folder | Keterangan |
 |---|---|
-| (belum ada) | |
+| qris-card | QRIS Card (lengkapnya nanti) |
